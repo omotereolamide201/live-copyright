@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/live-copyright.svg)](https://www.npmjs.com/package/live-copyright)
 [![CI](https://github.com/omotereolamide201/live-copyright/actions/workflows/ci.yml/badge.svg)](https://github.com/omotereolamide201/live-copyright/actions/workflows/ci.yml)
+[![bundle size](https://img.shields.io/bundlejs/size/live-copyright)](https://bundlejs.com/?q=live-copyright)
 
 Keeps the copyright year in your website footer current.
 
