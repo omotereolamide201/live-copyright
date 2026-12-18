@@ -3,6 +3,10 @@
 All notable changes to this project are listed here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-18
+
+- README: added npm version and CI badges.
+
 ## [0.1.0] - 2026-12-18
 
 First release.

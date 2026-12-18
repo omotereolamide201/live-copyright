@@ -1,6 +1,6 @@
 {
   "name": "live-copyright",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keeps the copyright year in your website footer current. One script tag, no dependencies.",
   "keywords": [
     "copyright",
