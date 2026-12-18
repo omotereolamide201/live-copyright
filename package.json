@@ -10,13 +10,23 @@
     "date"
   ],
   "license": "MIT",
-  "author": "Omotere Olamide",
+  "author": "Omotere Olamide (https://github.com/omotereolamide201)",
+  "homepage": "https://github.com/omotereolamide201/live-copyright#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omotereolamide201/live-copyright.git"
+  },
+  "bugs": {
+    "url": "https://github.com/omotereolamide201/live-copyright/issues"
+  },
   "type": "module",
   "main": "./src/index.js",
   "module": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./auto": "./dist/live-copyright.min.js"
+    "./auto": "./src/auto.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
   },
   "unpkg": "./dist/live-copyright.min.js",
   "jsdelivr": "./dist/live-copyright.min.js",
