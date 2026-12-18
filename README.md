@@ -5,6 +5,8 @@
 
 Keeps the copyright year in your website footer current.
 
+**[Live demo](https://omotereolamide201.github.io/live-copyright/)**
+
 ```html
 <footer>
   <span data-copyright data-start="2019" data-owner="Acme Ltd.">© 2019 Acme Ltd.</span>
@@ -128,6 +130,7 @@ npm run build   # build dist/live-copyright.min.js
 ```
 
 Open `demo/index.html` through a local server (for example `npx serve .`) to try it.
+The [live demo](https://omotereolamide201.github.io/live-copyright/) is deployed from `demo/` whenever `main` changes.
 See [CONTRIBUTING.md](CONTRIBUTING.md) to help out.
 
 ## License

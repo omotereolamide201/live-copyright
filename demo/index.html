@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>live-copyright demo</title>
+  <meta name="description" content="Live demo of live-copyright: keeps the copyright year in your website footer current.">
   <style>
     body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
     h1 { font-size: 1.5rem; }
@@ -11,11 +12,17 @@
     code { background: #f3f3f3; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
     .out { font-size: 1.1rem; margin: 0.5rem 0 0; }
     label { display: block; margin-top: 0.5rem; }
+    pre { background: #f3f3f3; padding: 0.75rem; border-radius: 4px; overflow-x: auto; font-size: 0.85rem; }
+    pre code { background: none; padding: 0; }
+    a { color: #0b57d0; }
+    .links { margin-top: -0.5rem; }
   </style>
 </head>
 <body>
   <h1>live-copyright</h1>
-  <p>Each line below is filled in by the library from your computer's clock.</p>
+  <p class="links"><a href="https://github.com/omotereolamide201/live-copyright">GitHub</a> · <a href="https://www.npmjs.com/package/live-copyright">npm</a></p>
+  <p>Keeps the copyright year in your website footer current. Each line below is filled in by the library from your computer's clock.</p>
+  <pre><code>&lt;script src="https://unpkg.com/live-copyright" defer&gt;&lt;/script&gt;</code></pre>
 
   <section>
     <code>&lt;p data-copyright data-start="2019" data-owner="Acme Ltd."&gt;</code>
@@ -45,6 +52,7 @@
     const input = document.getElementById('date');
     const preview = document.getElementById('preview');
     const show = () => {
+      if (!input.value) { preview.textContent = ""; return; }
       const [y, m, d] = input.value.split('-').map(Number);
       preview.textContent = formatCopyright({ start: 2019, owner: 'Acme Ltd.', now: new Date(y, m - 1, d) });
     };
