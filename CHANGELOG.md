@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to this project are listed here.
+This project follows [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - Unreleased
+
+First release.
+
+- `formatCopyright()` and `formatYears()` for any JavaScript environment.
+- `data-copyright` and `data-copyright-year` attributes, filled by one script tag.
+- `<copyright-notice>` custom element.
+- Pages left open over New Year's Eve update at midnight.

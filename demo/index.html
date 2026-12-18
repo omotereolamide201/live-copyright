@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>live-copyright demo</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; }
+    section { border-top: 1px solid #ddd; padding: 1rem 0; }
+    code { background: #f3f3f3; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
+    .out { font-size: 1.1rem; margin: 0.5rem 0 0; }
+    label { display: block; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>live-copyright</h1>
+  <p>Each line below is filled in by the library from your computer's clock.</p>
+
+  <section>
+    <code>&lt;p data-copyright data-start="2019" data-owner="Acme Ltd."&gt;</code>
+    <p class="out" data-copyright data-start="2019" data-owner="Acme Ltd.">© 2019 Acme Ltd.</p>
+  </section>
+
+  <section>
+    <code>&lt;span data-copyright-year&gt;</code>
+    <p class="out">© <span data-copyright-year>2019</span> Acme Ltd.</p>
+  </section>
+
+  <section>
+    <code>&lt;copyright-notice start="2015" owner="Acme Ltd." suffix="All rights reserved."&gt;</code>
+    <p class="out"><copyright-notice start="2015" owner="Acme Ltd." suffix="All rights reserved."></copyright-notice></p>
+  </section>
+
+  <section>
+    <strong>Try another date</strong>
+    <label>Pretend today is <input id="date" type="date"></label>
+    <p class="out" id="preview"></p>
+  </section>
+
+  <script type="module">
+    import '../src/auto.js';
+    import { formatCopyright } from '../src/index.js';
+
+    const input = document.getElementById('date');
+    const preview = document.getElementById('preview');
+    const show = () => {
+      const [y, m, d] = input.value.split('-').map(Number);
+      preview.textContent = formatCopyright({ start: 2019, owner: 'Acme Ltd.', now: new Date(y, m - 1, d) });
+    };
+    input.value = `${new Date().getFullYear() + 1}-01-01`;
+    input.addEventListener('input', show);
+    show();
+  </script>
+</body>
+</html>

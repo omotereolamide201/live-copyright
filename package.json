@@ -1,0 +1,42 @@
+{
+  "name": "live-copyright",
+  "version": "0.1.0",
+  "description": "Keeps the copyright year in your website footer current. One script tag, no dependencies.",
+  "keywords": [
+    "copyright",
+    "footer",
+    "year",
+    "web-component",
+    "date"
+  ],
+  "license": "MIT",
+  "author": "Omotere Olamide",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./auto": "./dist/live-copyright.min.js"
+  },
+  "unpkg": "./dist/live-copyright.min.js",
+  "jsdelivr": "./dist/live-copyright.min.js",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "sideEffects": [
+    "./src/auto.js",
+    "./dist/*"
+  ],
+  "scripts": {
+    "build": "esbuild src/auto.js --bundle --minify --format=iife --global-name=LiveCopyright --footer:js=\"LiveCopyright=LiveCopyright.default;\" --outfile=dist/live-copyright.min.js",
+    "test": "node --test",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
